@@ -175,11 +175,11 @@ describe('розклад учителя', () => {
     const items = (last: string, day: number, start: number) =>
       buildTeacherDay(byLast(last), day, 1).find((l) => l.start === start)?.items.map((i) => i.cls)
 
-    // Понеділок: 10-А на 6-му уроці о 12:30, 4-Б на 7-му — о 13:25.
-    expect(items('Андрішак', 0, 12 * 60 + 30)).toEqual(['10-А'])
-    expect(items('Андрішак', 0, 13 * 60 + 25)).toEqual(['4-Б'])
-    // Четвер, 7-й урок: 4-В і 8-В в один період — один рядок, 13:25.
-    expect(items('Побідинська', 3, 13 * 60 + 25)).toEqual(expect.arrayContaining(['4-В', '8-В']))
+    // Понеділок: 10-А на 6-му уроці об 11:50, 4-Б на 7-му — о 12:35.
+    expect(items('Андрішак', 0, 11 * 60 + 50)).toEqual(['10-А'])
+    expect(items('Андрішак', 0, 12 * 60 + 35)).toEqual(['4-Б'])
+    // Четвер, 7-й урок: 4-В і 8-В в один період — один рядок, 12:35.
+    expect(items('Побідинська', 3, 12 * 60 + 35)).toEqual(expect.arrayContaining(['4-В', '8-В']))
   })
 
   it('уроки однофамільців під спільним кодом не перемішуються', () => {
